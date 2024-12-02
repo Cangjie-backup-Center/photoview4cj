@@ -7,7 +7,7 @@ package ohos_app_cangjie_entry
 internal import ohos.base.*
 internal import ohos.component.*
 internal import ohos.state_manage.*
-// internal import photoView.*
+internal import photoView.*
 internal import ohos.router.*
 internal import ohos.hiappevent.Event
 internal import std.random.*
