@@ -57,10 +57,10 @@ public class PhotoViewModel {
     public func setPreviewImagePixelMap(src: PixelMap): PhotoViewModel
     
     /*
-     * 设置图片缩放比例，支持是否支持手势缩放
+     * 设置图片缩放比例(animate 参数表示是否使用动画效果来进行缩放)
      * 
-     * 参数 scale - 传入图片缩放值
-     * 参数 animate - 是否支持手势缩放，，默认为 false
+     * 参数 scale - 指定图片的缩放比例
+     * 参数 animate - 指定是否使用动画效果来进行缩放，默认为 false
      * @return 返回 PhotoViewModel 类对象
      */
     public func setScale(scale: Float64, animate: Bool): PhotoViewModel
@@ -90,7 +90,7 @@ public class PhotoViewModel {
     public func setImageElement(src: PixelMap): PhotoViewModel
     
     /*
-     * 判断图片是否支持缩放
+     * 判断图片是否支持缩放，默认值为支持缩放(true)
      *
      * @return 返回图片是否支持缩放
      */
@@ -111,16 +111,6 @@ public class PhotoViewModel {
      * @return 返回 PhotoViewModel 类对象
      */
     public func setBaseRotation(degrees: Float64): PhotoViewModel
-
-    /*
-     * 设置旋转中心点
-     *
-     * 参数 x - 中心点坐标 x
-     * 参数 y - 中心点坐标 y
-     * 参数 z - 中心点坐标 z
-     * @return 返回 PhotoViewModel 类对象
-     */
-    public func setRotationCenter(x: Float64, y: Float64, z: Float64): PhotoViewModel
 
     /*
      * 将图片旋转角度设置为目标角度值
@@ -145,14 +135,6 @@ public class PhotoViewModel {
      * @return 返回 PhotoViewModel 类对象
      */
     public func setMaximumScale(maximumScale: Float64): PhotoViewModel
-    
-    /*
-     * 设置图片最小缩放比
-     * 
-     * 参数 maximumScale - 传入的最小缩放比
-     * @return 返回 PhotoViewModel 类对象
-     */
-    public func setMediumScale(mediumScale: Float64): PhotoViewModel
     
     /*
      * 设置图片中间缩放比
@@ -288,14 +270,14 @@ public class PhotoViewModel {
     public func setSuppMatrix(matrix: Matrix4Transit): PhotoViewModel
     
     /*
-     * 判断是否缩放
+     * 判断是否缩放，默认值为不缩放(false)
      *
      * @return 返回 Bool 类型
      */
     public func isScaling(): Bool
     
     /*
-     * 判断是否拖动
+     * 判断是否拖动，默认值为不拖动(false)
      *
      * @return 返回 Bool 类型
      */
@@ -307,13 +289,5 @@ public class PhotoViewModel {
      * @return 返回 Option 类型
      */
     public func getRectF(): ?RectF
-    
-    /*
-     * 设置图片偏移量
-     *
-     * 参数 offsetX 平移坐标 x
-     * 参数 offsetX 平移坐标 y
-     */
-    public func setOffset(offsetX: Float64, offsetY: Float64): Unit
 }
 ```

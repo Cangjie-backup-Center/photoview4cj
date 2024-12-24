@@ -50,7 +50,7 @@ photoView4cj 是一个图片缩放浏览组件，图片支持缩放，平移，�
 
 ### 接口说明
 
-主要类和函数接口说明详见 [API](doc/feature_api.md)
+主要类和函数接口说明详见 [API](./doc/feature_api.md)
 
 ## 使用说明
 
