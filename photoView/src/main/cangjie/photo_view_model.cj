@@ -253,7 +253,7 @@ public class PhotoViewModel {
 
     public func setBaseRotation(degrees: Int64): PhotoViewModel {
         rotateAngle = Float64(degrees % 360)
-        setRotationBy(rotateAngle)
+        setRotationBy(Int64(rotateAngle))
         return this
     }
 
@@ -272,8 +272,8 @@ public class PhotoViewModel {
         return this
     }
 
-    public func setRotationBy(rotationDegree: Float64): PhotoViewModel {
-        rotateAngle = Float64(Int64(rotateAngle + rotationDegree) % 360)
+    public func setRotationBy(rotationDegree: Int64): PhotoViewModel {
+        rotateAngle = Float64((Int64(rotateAngle) + rotationDegree) % 360)
         matrix = Matrix4
             .identity()
             .rotate(

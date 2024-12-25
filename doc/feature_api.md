@@ -110,7 +110,7 @@ public class PhotoViewModel {
      * 参数 degrees - 基础旋转值
      * @return 返回 PhotoViewModel 类对象
      */
-    public func setBaseRotation(degrees: Float64): PhotoViewModel
+    public func setBaseRotation(degrees: Int64): PhotoViewModel
 
     /*
      * 将图片旋转角度设置为目标角度值
@@ -118,7 +118,7 @@ public class PhotoViewModel {
      * 参数 rotationDegree - 传入的旋转角度值
      * @return 返回 PhotoViewModel 类对象
      */
-    public func setRotationTo(rotationDegree: Float64): PhotoViewModel
+    public func setRotationTo(rotationDegree: Int64): PhotoViewModel
     
     /*
      * 从目标角度值进行旋转
@@ -126,7 +126,7 @@ public class PhotoViewModel {
      * 参数 rotationDegree - 传入的目标旋转角度值
      * @return 返回 PhotoViewModel 类对象
      */
-    public func setRotationBy(rotationDegree: Float64): PhotoViewModel
+    public func setRotationBy(rotationDegree: Int64): PhotoViewModel
     
     /*
      * 设置图片最大缩放比
@@ -137,9 +137,9 @@ public class PhotoViewModel {
     public func setMaximumScale(maximumScale: Float64): PhotoViewModel
     
     /*
-     * 设置图片中间缩放比
+     * 设置图片最小缩放比
      * 
-     * 参数 maximumScale - 传入的中间缩放比
+     * 参数 minimumScale - 传入的最小缩放比
      * @return 返回 PhotoViewModel 类对象
      */
     public func setMinimumScale(minimumScale: Float64): PhotoViewModel
