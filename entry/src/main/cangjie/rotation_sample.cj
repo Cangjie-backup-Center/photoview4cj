@@ -26,9 +26,9 @@ public class RotationSample {
 
     func onAccept(index: Int64): Unit {
         if (index == 0) {
-            data.setRotationBy(10.0)
+            data.setRotationBy(10)
         } else if (index == 1) {
-            data.setRotationBy(-10.0)
+            data.setRotationBy(-10)
         } else if (index == 2) {
             if (flag) {
                 timer?.cancel()
@@ -40,7 +40,7 @@ public class RotationSample {
                     {
                         =>
                         flag = true
-                        data.setRotationBy(1.0)
+                        data.setRotationBy(1)
                     }
                 )
             }
@@ -59,7 +59,7 @@ public class RotationSample {
         AppLog.info("photo ro:" + "${rotating}")
         if (rotating) {
         } else {
-            data.setRotationBy(1.0)
+            data.setRotationBy(1)
         }
         rotating = if (rotating) {
             false
