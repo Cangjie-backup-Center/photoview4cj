@@ -1,12 +1,12 @@
-# photoView4cj 特性文档
+# photoview4cj 特性文档
 
 ## 介绍
 
-photoView4cj 是一个图片缩放浏览组件，图片支持缩放，平移，旋转
+photoview4cj 是一个图片缩放浏览组件，图片支持缩放，平移，旋转
 
-## 1 photoView4cj
+## 1 photoview4cj
 
-### 1.1 photoView4cj
+### 1.1 photoview4cj
 
 #### 1.1.1 EntryOhos Class API Description
 
@@ -245,11 +245,6 @@ public class PhotoViewModel {
     public func setOnMatrixChangeListener(listener: OnMatrixChangedListener): PhotoViewModel
     
     /*
-     * 更新矩阵变换属性
-     */
-    public func updateMatrix(): Unit
-    
-    /*
      * 重置矩阵变换属性
      */
     public func resetMatrix(): Unit
@@ -283,11 +278,5 @@ public class PhotoViewModel {
      */
     public func isDragging(): Bool
     
-    /*
-     * 获取矩形类对象
-     *
-     * @return 返回 Option 类型
-     */
-    public func getRectF(): ?RectF
 }
 ```

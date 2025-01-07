@@ -1,5 +1,5 @@
 <div align="center">
-<h1>photoView4cj</h1>
+<h1>photoview4cj</h1>
 </div>
 
 <p align="center">
@@ -12,7 +12,7 @@
 
 ## 介绍
 
-photoView4cj 是一个图片缩放浏览组件，图片支持缩放，平移，旋转
+photoview4cj 是一个图片缩放浏览组件，图片支持缩放，平移，旋转
 
 ### 特性
 
@@ -31,7 +31,7 @@ photoView4cj 是一个图片缩放浏览组件，图片支持缩放，平移，�
 │          ├─cangjie
 │          │  └─src           # 框架代码目录
 │          └─resources
-├─README.md  # photoView4cj 介绍及使用说明
+├─README.md  # photoview4cj 介绍及使用说明
 ```
 
 - `AppScope` 全局资源存放目录和应用全局信息配置目录
@@ -85,13 +85,13 @@ photoView4cj 是一个图片缩放浏览组件，图片支持缩放，平移，�
       ```
    6. 在测试项目时，若使用的是模拟器环境，请在 entry/build-profile.json5 文件的 "cangjieOptions": {} 添加 "abiFilters": ["x86_64"]，如果是真机环境，请将 ["x86_64"] 修改为 ["arm64-v8a"]
 
-2. 把 photoView4cj 作为三方库依赖引入
-    1. 目标工程把 photoView4cj 依赖库作为 git submodule 引入
+2. 把 photoview4cj 作为三方库依赖引入
+    1. 目标工程把 photoview4cj 依赖库作为 git submodule 引入
     ```
     > cd $工程根目录
     > mkdir third-party
     > cd third-party
-    > git submodule add "https://gitcode.com/Cangjie-TPC/photoView4cj.git"
+    > git submodule add "https://gitcode.com/Cangjie-TPC/photoview4cj.git"
     ```
     2. 修改自身应用 entry/src/main/cangjie 下的 cjpm.toml 文件，添加依赖
     ```toml
