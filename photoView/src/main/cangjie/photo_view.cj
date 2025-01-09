@@ -4,12 +4,8 @@
 
 package photoView
 
-import ohos.hiappevent.Event
-import ohos.base.*
-import ohos.component.*
 import ohos.state_macro_manage.*
-import ohos.state_manage.*
-import kit.UIKit.*
+import ohos.base.AppLog
 
 @Component
 public class PhotoView {
@@ -50,33 +46,32 @@ public class PhotoView {
     func build() {
         Flex(FlexParams(direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)
         ) {
-            if (!model
-                .strSrc
-                .isEmpty()) {
+            if (!model.strSrc.isEmpty()) {
                 Image(model.strSrc)
                     .alt(model.previewImageStr)
                     .objectFit(model.imageFit)
                     .transform(model.matrix)
                     .interpolation(ImageInterpolation.Low)
                     .draggable(false)
+                    .autoResize(true)
                     .onComplete(
                         {
-                            event =>
-                            model.sWidth = event.width
-                            model.sHeight = event.height
-                            model.componentWidth = event.componentWidth
-                            model.componentHeight = event.componentHeight
-                            model.contentHeight = event.contentHeight
-                            model.contentWidth = event.contentWidth
-                            model.contentOffSetX = event.contentOffsetX
-                            model.contentOffSetY = event.contentOffsetY
-                            let left: Float64 = event.contentOffsetX
-                            let top: Float64 = event.contentOffsetY
-                            let right: Float64 = event.contentOffsetX + event.contentWidth
-                            let bottom: Float64 = event.contentOffsetY + event.contentHeight
-                            model.rect = RectF(left, top, right, bottom)
-                        }
-                    )
+                            event => if (let Some(v) <- event) {
+                                model.sWidth = v.width
+                                model.sHeight = v.height
+                                model.componentWidth = v.componentWidth
+                                model.componentHeight = v.componentHeight
+                                model.contentHeight = v.contentHeight
+                                model.contentWidth = v.contentWidth
+                                model.contentOffSetX = v.contentOffsetX
+                                model.contentOffSetY = v.contentOffsetY
+                                let left: Float64 = v.contentOffsetX
+                                let top: Float64 = v.contentOffsetY
+                                let right: Float64 = v.contentOffsetX + v.contentWidth
+                                let bottom: Float64 = v.contentOffsetY + v.contentHeight
+                                model.rect = RectF(left, top, right, bottom)
+                            }
+                        })
             } else if (let Some(v) <- model.resourceSrc) {
                 if (let Some(j) <- model.previewImageResource) {
                     Image(v)
@@ -85,48 +80,50 @@ public class PhotoView {
                         .transform(model.matrix)
                         .interpolation(ImageInterpolation.Low)
                         .draggable(false)
+                        .autoResize(true)
                         .onComplete(
                             {
-                                event =>
-                                model.sWidth = event.width
-                                model.sHeight = event.height
-                                model.componentWidth = event.componentWidth
-                                model.componentHeight = event.componentHeight
-                                model.contentHeight = event.contentHeight
-                                model.contentWidth = event.contentWidth
-                                model.contentOffSetX = event.contentOffsetX
-                                model.contentOffSetY = event.contentOffsetY
-                                let left: Float64 = event.contentOffsetX
-                                let top: Float64 = event.contentOffsetY
-                                let right: Float64 = event.contentOffsetX + event.contentWidth
-                                let bottom: Float64 = event.contentOffsetY + event.contentHeight
-                                model.rect = RectF(left, top, right, bottom)
-                            }
-                        )
+                                event => if (let Some(v) <- event) {
+                                    model.sWidth = v.width
+                                    model.sHeight = v.height
+                                    model.componentWidth = v.componentWidth
+                                    model.componentHeight = v.componentHeight
+                                    model.contentHeight = v.contentHeight
+                                    model.contentWidth = v.contentWidth
+                                    model.contentOffSetX = v.contentOffsetX
+                                    model.contentOffSetY = v.contentOffsetY
+                                    let left: Float64 = v.contentOffsetX
+                                    let top: Float64 = v.contentOffsetY
+                                    let right: Float64 = v.contentOffsetX + v.contentWidth
+                                    let bottom: Float64 = v.contentOffsetY + v.contentHeight
+                                    model.rect = RectF(left, top, right, bottom)
+                                }
+                            })
                 } else {
                     Image(v)
                         .objectFit(model.imageFit)
                         .transform(model.matrix)
                         .interpolation(ImageInterpolation.Low)
                         .draggable(false)
+                        .autoResize(true)
                         .onComplete(
                             {
-                                event =>
-                                model.sWidth = event.width
-                                model.sHeight = event.height
-                                model.componentWidth = event.componentWidth
-                                model.componentHeight = event.componentHeight
-                                model.contentHeight = event.contentHeight
-                                model.contentWidth = event.contentWidth
-                                model.contentOffSetX = event.contentOffsetX
-                                model.contentOffSetY = event.contentOffsetY
-                                let left: Float64 = event.contentOffsetX
-                                let top: Float64 = event.contentOffsetY
-                                let right: Float64 = event.contentOffsetX + event.contentWidth
-                                let bottom: Float64 = event.contentOffsetY + event.contentHeight
-                                model.rect = RectF(left, top, right, bottom)
-                            }
-                        )
+                                event => if (let Some(v) <- event) {
+                                    model.sWidth = v.width
+                                    model.sHeight = v.height
+                                    model.componentWidth = v.componentWidth
+                                    model.componentHeight = v.componentHeight
+                                    model.contentHeight = v.contentHeight
+                                    model.contentWidth = v.contentWidth
+                                    model.contentOffSetX = v.contentOffsetX
+                                    model.contentOffSetY = v.contentOffsetY
+                                    let left: Float64 = v.contentOffsetX
+                                    let top: Float64 = v.contentOffsetY
+                                    let right: Float64 = v.contentOffsetX + v.contentWidth
+                                    let bottom: Float64 = v.contentOffsetY + v.contentHeight
+                                    model.rect = RectF(left, top, right, bottom)
+                                }
+                            })
                 }
             } else if (let Some(j) <- model.pixelSrc) {
                 if (let Some(p) <- model.previewImagePixelMap) {
@@ -136,48 +133,50 @@ public class PhotoView {
                         .transform(model.matrix)
                         .interpolation(ImageInterpolation.Low)
                         .draggable(false)
+                        .autoResize(true)
                         .onComplete(
                             {
-                                event =>
-                                model.sWidth = event.width
-                                model.sHeight = event.height
-                                model.componentWidth = event.componentWidth
-                                model.componentHeight = event.componentHeight
-                                model.contentHeight = event.contentHeight
-                                model.contentWidth = event.contentWidth
-                                model.contentOffSetX = event.contentOffsetX
-                                model.contentOffSetY = event.contentOffsetY
-                                let left: Float64 = event.contentOffsetX
-                                let top: Float64 = event.contentOffsetY
-                                let right: Float64 = event.contentOffsetX + event.contentWidth
-                                let bottom: Float64 = event.contentOffsetY + event.contentHeight
-                                model.rect = RectF(left, top, right, bottom)
-                            }
-                        )
+                                event => if (let Some(v) <- event) {
+                                    model.sWidth = v.width
+                                    model.sHeight = v.height
+                                    model.componentWidth = v.componentWidth
+                                    model.componentHeight = v.componentHeight
+                                    model.contentHeight = v.contentHeight
+                                    model.contentWidth = v.contentWidth
+                                    model.contentOffSetX = v.contentOffsetX
+                                    model.contentOffSetY = v.contentOffsetY
+                                    let left: Float64 = v.contentOffsetX
+                                    let top: Float64 = v.contentOffsetY
+                                    let right: Float64 = v.contentOffsetX + v.contentWidth
+                                    let bottom: Float64 = v.contentOffsetY + v.contentHeight
+                                    model.rect = RectF(left, top, right, bottom)
+                                }
+                            })
                 } else {
                     Image(j)
                         .objectFit(model.imageFit)
                         .transform(model.matrix)
                         .interpolation(ImageInterpolation.Low)
                         .draggable(false)
+                        .autoResize(true)
                         .onComplete(
                             {
-                                event =>
-                                model.sWidth = event.width
-                                model.sHeight = event.height
-                                model.componentWidth = event.componentWidth
-                                model.componentHeight = event.componentHeight
-                                model.contentHeight = event.contentHeight
-                                model.contentWidth = event.contentWidth
-                                model.contentOffSetX = event.contentOffsetX
-                                model.contentOffSetY = event.contentOffsetY
-                                let left: Float64 = event.contentOffsetX
-                                let top: Float64 = event.contentOffsetY
-                                let right: Float64 = event.contentOffsetX + event.contentWidth
-                                let bottom: Float64 = event.contentOffsetY + event.contentHeight
-                                model.rect = RectF(left, top, right, bottom)
-                            }
-                        )
+                                event => if (let Some(v) <- event) {
+                                    model.sWidth = v.width
+                                    model.sHeight = v.height
+                                    model.componentWidth = v.componentWidth
+                                    model.componentHeight = v.componentHeight
+                                    model.contentHeight = v.contentHeight
+                                    model.contentWidth = v.contentWidth
+                                    model.contentOffSetX = v.contentOffsetX
+                                    model.contentOffSetY = v.contentOffsetY
+                                    let left: Float64 = v.contentOffsetX
+                                    let top: Float64 = v.contentOffsetY
+                                    let right: Float64 = v.contentOffsetX + v.contentWidth
+                                    let bottom: Float64 = v.contentOffsetY + v.contentHeight
+                                    model.rect = RectF(left, top, right, bottom)
+                                }
+                            })
                 }
             } else {
                 return
@@ -198,13 +197,13 @@ public class PhotoView {
                                     } else {
                                         if (model.scale < model.scaleMax) {
                                             model.scale = model.scaleMax
-                                            // model.panDirection = PanDirection.All TODO..
-                                            // model.swipeDirection = SwipeDirection.None TODO..
+                                            model.panDirection = PanDirection.All
+                                            model.swipeDirection = SwipeDirection.None
                                             model.childSpan = true
                                         } else {
                                             model.scale = model.scaleMin
-                                            // model.panDirection = PanDirection.None TODO..
-                                            // model.swipeDirection = model.cacheSwipeDirection TODO..
+                                            model.panDirection = PanDirection.None
+                                            model.swipeDirection = model.cacheSwipeDirection
                                             model.childSpan = false
                                         }
                                         if (model.animate) {
@@ -231,47 +230,25 @@ public class PhotoView {
                                 if (let Some(v) <- model.clickListener) {
                                     v.onClick(event)
                                 }
-                                if (event
-                                    .fingerList
-                                    .isEmpty()) {
+                                if (event.fingerList.isEmpty()) {
                                     return
                                 }
                                 if (let Some(v) <- model.viewTapListener) {
                                     v.onViewTap(
-                                        vp2px(event.fingerList[0]
-                                            .globalX
-                                            .vp)
-                                            .getOrThrow()
-                                            .value,
-                                        vp2px(event.fingerList[0]
-                                            .globalY
-                                            .vp)
-                                            .getOrThrow()
-                                            .value
+                                        vp2px(event.fingerList[0].globalX.vp).getOrThrow().value,
+                                        vp2px(event.fingerList[0].globalY.vp).getOrThrow().value
                                     )
                                 }
                                 if (let Some(v) <- model.rect) {
                                     // Check to see if the user tapped on the photo
                                     if (v.contains(
-                                        vp2px(event.fingerList[0]
-                                            .globalX
-                                            .vp)
-                                            .getOrThrow()
-                                            .value,
-                                        vp2px(event.fingerList[0]
-                                            .globalY
-                                            .vp)
-                                            .getOrThrow()
-                                            .value
+                                        vp2px(event.fingerList[0].globalX.vp).getOrThrow().value,
+                                        vp2px(event.fingerList[0].globalY.vp).getOrThrow().value
                                     )) {
-                                        let xResult: Float64 = (vp2px(event.fingerList[0]
-                                            .globalX
-                                            .vp)
+                                        let xResult: Float64 = (vp2px(event.fingerList[0].globalX.vp)
                                             .getOrThrow()
                                             .value - v.left) / v.getWidth()
-                                        let yResult: Float64 = (vp2px(event.fingerList[0]
-                                            .globalY
-                                            .vp)
+                                        let yResult: Float64 = (vp2px(event.fingerList[0].globalY.vp)
                                             .getOrThrow()
                                             .value - v.top) / v.getHeight()
                                         if (let Some(v) <- model.photoTapListener) {
@@ -361,21 +338,16 @@ public class PhotoView {
                                         v.onScaleChange(model.scale, 0.0, 0.0)
                                     }
                                 }
-                                //), TODO..
-                            )
-                        // SwipeGesture(direction: model.swipeDirection).onAction({ TODO..
-                        // event => TODO..
-                        // }), TODO..
+                            ),
+                        SwipeGesture(direction: model.swipeDirection).onAction({
+                            event =>
+                        })
                     ]
                 )
             )
             .onTouch(
                 {
-                    event => if (event
-                        .eventType
-                        .toString() == TouchType
-                        .Up
-                        .toString()) {
+                    event => if (event.eventType.toString() == TouchType.Up.toString()) {
                         //放大图片拖拽到边界后，启动滑动手势，将拖拽手势方向调整
                         if (!model.vertical && model.enableSwipe) {
                             if (model.isBoundary_X) {

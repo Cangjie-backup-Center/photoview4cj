@@ -4,13 +4,7 @@
 
 package photoView
 
-import ohos.image.PixelMap
-import ohos.resource_manager.*
-import ohos.matrix4.*
-import ohos.base.*
-import ohos.component.*
 import ohos.state_macro_manage.*
-import ohos.state_manage.*
 
 @Observed
 public class PhotoViewModel {
@@ -105,15 +99,18 @@ public class PhotoViewModel {
     var previewImageResource: ?AppResource = Option<AppResource>.None
     @Publish
     var previewImagePixelMap: ?PixelMap = Option<PixelMap>.None
-    //    @Publish var panDirection: PanDirection = PanDirection.None TODO..
-    //    @Publish var swipeDirection: SwipeDirection = SwipeDirection.Horizontal TODO..
-    //    @Publish var cacheSwipeDirection: SwipeDirection = SwipeDirection.Horizontal TODO..
+    @Publish
+    var panDirection: PanDirection = PanDirection.None
+    @Publish
+    var swipeDirection: SwipeDirection = SwipeDirection.Horizontal
+    @Publish
+    var cacheSwipeDirection: SwipeDirection = SwipeDirection.Horizontal
     @Publish
     var childSpan: Bool = false
     @Publish
     var parentIsSwiper: Bool = false
     @Publish
-    var matrix: Matrix4Transit = Matrix4.identity()
+    var matrix: Matrix4Transit = identity()
     //是否拖拽到边界
     var isBoundary_X: Bool = false
     var isBoundary_Y: Bool = false
@@ -133,11 +130,11 @@ public class PhotoViewModel {
                     x: 0.0,
                     y: 0.0,
                     z: 1.0,
-                    angle: Float32(rotateAngle)
+                    angle: rotateAngle
                 )
             )
-            .translate(TranslateOption(x: Float32(offsetX), y: Float32(offsetY)))
-            .scale(ScaleOption(x: Float32(scale), y: Float32(scale)))
+            .translate(TranslateOption(x: offsetX, y: offsetY))
+            .scale(ScaleOption(x: scale, y: scale))
     }
 
     public func setVertical(isVertical: Bool): PhotoViewModel {
@@ -161,8 +158,8 @@ public class PhotoViewModel {
     }
 
     public func setSwipeDirection(swipeDirection: SwipeDirection): PhotoViewModel {
-        // this.swipeDirection = swipeDirection TODO..
-        // cacheSwipeDirection = swipeDirection TODO..
+        this.swipeDirection = swipeDirection
+        cacheSwipeDirection = swipeDirection
         return this
     }
 
@@ -259,36 +256,32 @@ public class PhotoViewModel {
 
     public func setRotationTo(rotationDegree: Int64): PhotoViewModel {
         rotateAngle = Float64(rotationDegree % 360)
-        matrix = Matrix4
-            .identity()
-            .rotate(
-                RotateOption(
-                    x: 0.0,
-                    y: 0.0,
-                    z: 1.0,
-                    angle: Float32(rotateAngle)
-                )
+        matrix = identity().rotate(
+            RotateOption(
+                x: 0.0,
+                y: 0.0,
+                z: 1.0,
+                angle: rotateAngle
             )
+        )
         return this
     }
 
     public func setRotationBy(rotationDegree: Int64): PhotoViewModel {
         rotateAngle = Float64((Int64(rotateAngle) + rotationDegree) % 360)
-        matrix = Matrix4
-            .identity()
-            .rotate(
-                RotateOption(
-                    x: 0.0,
-                    y: 0.0,
-                    z: 1.0,
-                    angle: Float32(rotateAngle)
-                )
+        matrix = identity().rotate(
+            RotateOption(
+                x: 0.0,
+                y: 0.0,
+                z: 1.0,
+                angle: rotateAngle
             )
+        )
         return this
     }
 
     public func setRotationCenter(x: Float64, y: Float64, z: Float64): PhotoViewModel {
-        centerX = z
+        centerX = x
         centerY = y
         centerZ = z
         return this
@@ -395,19 +388,17 @@ public class PhotoViewModel {
             }
         }
 
-        matrix = Matrix4
-            .identity()
+        matrix = identity()
             .rotate(
                 RotateOption(
                     x: 0.0,
                     y: 0.0,
                     z: 1.0,
-                    angle: Float32(rotateAngle)
+                    angle: rotateAngle
                 )
             )
-            .translate(TranslateOption(x: Float32(offsetX), y: Float32(offsetY), z: 1.0))
-            .scale(ScaleOption(x: Float32(scale), y: Float32(scale), centerX: Float32(centerX),
-                centerY: Float32(centerY)))
+            .translate(TranslateOption(x: offsetX, y: offsetY, z: 1.0))
+            .scale(ScaleOption(x: scale, y: scale, centerX: centerX, centerY: centerY))
         if (let Some(v) <- onSwipeListener) {
             v.onSwipeListener(childSpan)
         }
@@ -417,7 +408,7 @@ public class PhotoViewModel {
     public func gestureConversion(panDirection: PanDirection, swipeDirection: ?SwipeDirection, vertical: ?Bool): PhotoViewModel {
         panOption.setDirection(panDirection)
         if (let Some(v) <- swipeDirection) {
-            // this.swipeDirection = v TODO..
+            this.swipeDirection = v
             if (let Some(j) <- vertical) {
                 this.vertical = j
             }
@@ -426,7 +417,7 @@ public class PhotoViewModel {
             }
         } else {
             enableSwipe = false
-            // swipeDirection = SwipeDirection.None TODO..
+            this.swipeDirection = SwipeDirection.None
         }
         return this
     }
@@ -439,8 +430,8 @@ public class PhotoViewModel {
         offsetX = 0.0
         offsetY = 0.0
         rotateAngle = 0.0
-        // panDirection = PanDirection.None TODO..
-        // swipeDirection = cacheSwipeDirection TODO..
+        panDirection = PanDirection.None
+        swipeDirection = cacheSwipeDirection
         updateMatrix()
     }
 

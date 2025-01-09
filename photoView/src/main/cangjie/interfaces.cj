@@ -4,9 +4,6 @@
 
 package photoView
 
-import ohos.base.*
-import ohos.component.*
-
 public interface OnSwipeListener {
     func onSwipeListener(ableSwipe: Bool): Bool
 }

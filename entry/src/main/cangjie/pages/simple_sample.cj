@@ -2,12 +2,10 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
 
-package ohos_app_cangjie_entry
+package ohos_app_cangjie_entry.pages
 
 import ohos.state_macro_manage.*
-import ohos.prompt_action.*
 
-@Entry
 @Component
 public class SimpleSample {
     @State
@@ -20,9 +18,11 @@ public class SimpleSample {
     var showRect: String = "RectF"
     var dialogController: CustomDialogController = CustomDialogController(
         CustomDialogControllerOptions(builder: CustomDialogExample2(confirm: onAccept), alignment: DialogAlignment.Top,
-            offset: Offset(100.vp, 10.vp), cancel: {
+            offset: COffset(100.vp, 10.vp), cancel: {
                 => AppLog.info("click the callback in the blank area")
             }, autoCancel: true))
+
+    var pageInfo: NavPathStack = NavPathStack()
 
     func onAccept(index: Int64): Unit {
         if (index == 0) {
@@ -47,55 +47,46 @@ public class SimpleSample {
     }
 
     func build() {
-        Column() {
-            Row(5) {
-                Image(@r(app.media.back))
-                    .width(45)
-                    .height(45)
-                    .margin(left: 5)
-                    .onClick({
-                        event => Router.back()
+        NavDestination() {
+            Column() {
+                Row(5) {
+                    Image(@r(app.media.back)).width(45).height(45).margin(left: 5).onClick({
+                        event => pageInfo.pop()
                     })
-                Text("Simple Sample")
-                    .width(75.percent)
-                    .fontColor(0xffffff)
-                    .fontSize(20)
-                    .margin(top: 4)
-                Image(@r(app.media.more))
-                    .width(45)
-                    .height(45)
-                    .margin(right: 5)
-                    .onClick({
-                        event => dialogController.`open`()
-                    })
+                    Text("Simple Sample").width(75.percent).fontColor(0xffffff).fontSize(20).margin(top: 4)
+                    Image(@r(app.media.more))
+                        .width(45)
+                        .height(45)
+                        .margin(right: 5)
+                        .onClick({
+                            event => dialogController.`open`()
+                        })
+                }.width(100.percent).height(80).backgroundColor(0x3d3d3d)
+
+                PhotoView(model: getData())
+
+                Text("${showRect}")
+                    .width(100.percent)
+                    .height(20)
+                    .fontSize(13)
+                    .textAlign(TextAlign.Center)
+                    .fontColor(Color.WHITE)
+                    .backgroundColor(Color.BLACK)
             }
+                .height(100.percent)
                 .width(100.percent)
-                .height(80)
+                .padding(0)
+                .margin(0)
+                .border(width: Length(0))
                 .backgroundColor(0x3d3d3d)
-
-            PhotoView(model: getData())
-
-            Text("${showRect}")
-                .width(100.percent)
-                .height(20)
-                .fontSize(13)
-                .textAlign(TextAlign.Center)
-                .fontColor(Color.WHITE)
-                .backgroundColor(Color.BLACK)
-        }
-            .height(100.percent)
-            .width(100.percent)
-            .padding(0)
-            .margin(0)
-            .border(width: 0)
-            .backgroundColor(0x3d3d3d)
+        }.onReady({
+            context => pageInfo = context.pathStack
+        }).hideTitleBar(true)
     }
 
     public func onPageShow(): Unit {
         sleep(Duration.second / 120)
-        showRect = data
-            .getRectF()
-            .toString()
+        showRect = data.getRectF().toString()
     }
 
     public func getData(): PhotoViewModel {

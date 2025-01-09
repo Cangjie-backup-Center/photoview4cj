@@ -2,12 +2,11 @@
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
 
-package ohos_app_cangjie_entry
+package ohos_app_cangjie_entry.pages
 
 import ohos.state_macro_manage.*
 import std.sync.*
 
-@Entry
 @Component
 public class RotationSample {
     @State
@@ -20,9 +19,11 @@ public class RotationSample {
     var timer: ?Timer = Option<Timer>.None
     var dialogController: CustomDialogController = CustomDialogController(
         CustomDialogControllerOptions(builder: CustomDialogExample(confirm: onAccept), alignment: DialogAlignment.Top,
-            offset: Offset(100.vp, 20.vp), cancel: {
+            offset: COffset(100.vp, 20.vp), cancel: {
                 => AppLog.info("click the callback in the blank area")
             }, autoCancel: true))
+
+    var pageInfo: NavPathStack = NavPathStack()
 
     func onAccept(index: Int64): Unit {
         if (index == 0) {
@@ -74,37 +75,31 @@ public class RotationSample {
     }
 
     func build() {
-        Stack(Alignment.Top) {
-            PhotoView(model: getData())
-            Row(5) {
-                Image(@r(app.media.back))
-                    .width(45)
-                    .height(45)
-                    .margin(left: 5)
-                    .onClick({
-                        event => Router.back()
+        NavDestination() {
+            Stack(Alignment.Top) {
+                PhotoView(model: getData())
+                Row(5) {
+                    Image(@r(app.media.back)).width(45).height(45).margin(left: 5).onClick({
+                        event => pageInfo.pop()
                     })
-                Text("Rotation Sample")
-                    .width(75.percent)
-                    .fontColor(0xffffff)
-                    .fontSize(20)
-                    .margin(top: 10)
-                    .layoutWeight(1)
-                Image(@r(app.media.more))
-                    .width(45)
-                    .height(45)
-                    .margin(right: 5)
-                    .onClick({
-                        event => dialogController.`open`()
-                    })
-            }
-                .width(100.percent)
-                .height(80)
-                .backgroundColor(0x3d3d3d)
-        }
-            .height(100.percent)
-            .width(100.percent)
-            .backgroundColor(0x3d3d3d)
+                    Text("Rotation Sample")
+                        .width(75.percent)
+                        .fontColor(0xffffff)
+                        .fontSize(20)
+                        .margin(top: 10)
+                        .layoutWeight(1)
+                    Image(@r(app.media.more))
+                        .width(45)
+                        .height(45)
+                        .margin(right: 5)
+                        .onClick({
+                            event => dialogController.`open`()
+                        })
+                }.width(100.percent).height(80).backgroundColor(0x3d3d3d)
+            }.height(100.percent).width(100.percent).backgroundColor(0x3d3d3d)
+        }.onReady({
+            context => pageInfo = context.pathStack
+        }).hideTitleBar(true)
     }
 
     public func getData(): PhotoViewModel {
