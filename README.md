@@ -29,7 +29,7 @@ photoview4cj 是一个图片缩放浏览组件，图片支持缩放，平移，�
 │  └─src
 │      └─main
 │          ├─cangjie
-│          │  └─src           # 框架代码目录
+│          │  └─src           # 库源代码目录
 │          └─resources
 ├─README.md  # photoview4cj 介绍及使用说明
 ```
@@ -155,8 +155,8 @@ public class PicassoSample {
 
 在下述版本验证通过：
 
-    DevEco Studio 5.0.2 Developer Beta1(5.0.7.26)
-    Cangjie Support Plugin 5.0.7.26.013
+    DevEco Studio 5.0.1 Release 5.0.5.315
+    Cangjie Support Plugin 5.0.5.306
 
 1. 目前不支持设置拖拽手势及滑动手势，其效果暂未支持。
 
