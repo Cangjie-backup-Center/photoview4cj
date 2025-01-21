@@ -59,6 +59,7 @@ public class PhotoView {
                     .transform(model.matrix)
                     .interpolation(ImageInterpolation.Low)
                     .draggable(false)
+                    .autoResize(true)
                     .onComplete(
                         {
                             event =>
@@ -85,6 +86,7 @@ public class PhotoView {
                         .transform(model.matrix)
                         .interpolation(ImageInterpolation.Low)
                         .draggable(false)
+                        .autoResize(true)
                         .onComplete(
                             {
                                 event =>
@@ -109,6 +111,7 @@ public class PhotoView {
                         .transform(model.matrix)
                         .interpolation(ImageInterpolation.Low)
                         .draggable(false)
+                        .autoResize(true)
                         .onComplete(
                             {
                                 event =>
@@ -136,6 +139,7 @@ public class PhotoView {
                         .transform(model.matrix)
                         .interpolation(ImageInterpolation.Low)
                         .draggable(false)
+                        .autoResize(true)
                         .onComplete(
                             {
                                 event =>
@@ -160,6 +164,7 @@ public class PhotoView {
                         .transform(model.matrix)
                         .interpolation(ImageInterpolation.Low)
                         .draggable(false)
+                        .autoResize(true)
                         .onComplete(
                             {
                                 event =>

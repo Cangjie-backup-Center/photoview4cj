@@ -8,7 +8,7 @@ photoview4cj 是一个图片缩放浏览组件，图片支持缩放，平移，�
 
 ### 1.1 photoview4cj
 
-#### 1.1.1 EntryOhos Class API Description
+#### 1.1.1 API Description
 
 class PhotoViewModel 图片数据封装类
 ```cangjie
@@ -27,7 +27,7 @@ public class PhotoViewModel {
     /*
      * 设置图像匹配参数
      * 
-     * 参数 imageFit - 传入图片匹配参数
+     * 参数 imageFit - 传入图片的缩放类型，参考 ohos 基础类型定义下的 ImageFit 枚举
      * @return 返回 PhotoViewModel 类对象
      */
     public func setImageFit(imageFit: ImageFit): PhotoViewModel
@@ -60,31 +60,31 @@ public class PhotoViewModel {
      * 设置图片缩放比例(animate 参数表示是否使用动画效果来进行缩放)
      * 
      * 参数 scale - 指定图片的缩放比例
-     * 参数 animate - 指定是否使用动画效果来进行缩放，默认为 false
+     * 参数 animate - 指定是否使用动画效果来进行缩放，默认为 false，若为 true，使用手势操作缩放时过渡流畅
      * @return 返回 PhotoViewModel 类对象
      */
     public func setScale(scale: Float64, animate: Bool): PhotoViewModel
     
     /*
-     * 从 resources 包中获取图片资源
+     * 从 resources 包中获取图片资源，并封装到 PhotoViewModel 类对象中
      * 
-     * 参数 src - 从 resources 包中获取图片资源，并封装到 PhotoViewModel 类对象中
+     * 参数 src - 从 resources 包中获取图片资源
      * @return 返回 PhotoViewModel 类对象
      */
     public func setImageResource(src: OhosResource): PhotoViewModel
     
     /*
-     * 从 Uri 地址中获取图片资源
+     * 从 Uri 地址中获取图片资源，并封装到 PhotoViewModel 类对象中
      * 
-     * 参数 src - 从 Uri 地址中获取图片资源，并封装到 PhotoViewModel 类对象中
+     * 参数 src - 从 Uri 地址中获取图片资源
      * @return 返回 PhotoViewModel 类对象
      */
     public func setImageURI(src: String): PhotoViewModel
     
     /*
-     * 从 PixelMap 对象中获取图片资源
+     * 从 PixelMap 对象中获取图片资源，并封装到 PhotoViewModel 类对象中
      * 
-     * 参数 src - 从 PixelMap 对象中获取图片资源，并封装到 PhotoViewModel 类对象中
+     * 参数 src - 从 PixelMap 对象中获取图片资源
      * @return 返回 PhotoViewModel 类对象
      */
     public func setImageElement(src: PixelMap): PhotoViewModel
@@ -164,13 +164,6 @@ public class PhotoViewModel {
      * @return 返回图片最小缩放比
      */
     public func getMinimumScale(): Float64
-    
-    /*
-     * 获取图片中间缩放比
-     *
-     * @return 返回中间缩放比
-     */
-    public func getMediumScale(): Float64
     
     /*
      * 设置图片点击监听器
