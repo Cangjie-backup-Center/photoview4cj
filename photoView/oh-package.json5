@@ -1,10 +1,14 @@
 {
-  "name": "photoView",
-  "version": "1.0.0",
-  "description": "Please describe the basic information.",
-  "main": "",
-  "author": "",
-  "license": "",
-  "dependencies": {}
+  "name": "@cangjie-tpc/photoView",
+  "version": "1.0.3",
+  "description": "photoview 是一个图片缩放浏览组件，图片支持缩放，平移，旋转",
+  "main": "Index.ets",
+  "author": "cangjie-tpc",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "libphotoView.so": "file:src/main/cangjie/types/libphotoView",
+    "@cangjie/cjhybridview": "1.0.5",
+    "libark_interop_loader.so": "file:./src/main/cangjie/loader",
+    "libark_interop_api.so": "file:src/main/cangjie/ark_interop_api"
+  }
 }
-

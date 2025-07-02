@@ -4,22 +4,26 @@
 
 package photoView
 
-import ohos.image.PixelMap
-import ohos.resource_manager.*
-import ohos.matrix4.*
-import ohos.base.*
-import ohos.component.*
 import ohos.state_macro_manage.*
-import ohos.state_manage.*
 
 @Observed
 public class PhotoViewModel {
+    @Publish
+    var screenHeight: Float64 = 0.0
+    @Publish
+    var screenWidth: Float64 = 0.0
+    @Publish
+    var pntX: Float64 = 0.0
+    @Publish
+    var pntY: Float64 = 0.0
     @Publish
     var strSrc: String = ""
     @Publish
     var resourceSrc: ?AppResource = Option<AppResource>.None
     @Publish
     var pixelSrc: ?PixelMap = Option<PixelMap>.None
+    @Publish
+    var pixelSrcValue: Array<Byte> = []
     @Publish
     var sWidth: Float64 = 0.0
     @Publish
@@ -34,6 +38,8 @@ public class PhotoViewModel {
     var rotateAngle: Float64 = 0.0
     @Publish
     public var scale: Float64 = 1.0
+    @Publish
+    public var preScale: Float64 = 1.0
     @Publish
     var currentScale: Float64 = 1.0
     @Publish
@@ -105,15 +111,28 @@ public class PhotoViewModel {
     var previewImageResource: ?AppResource = Option<AppResource>.None
     @Publish
     var previewImagePixelMap: ?PixelMap = Option<PixelMap>.None
-    //    @Publish var panDirection: PanDirection = PanDirection.None TODO..
-    //    @Publish var swipeDirection: SwipeDirection = SwipeDirection.Horizontal TODO..
-    //    @Publish var cacheSwipeDirection: SwipeDirection = SwipeDirection.Horizontal TODO..
+    @Publish
+    var previewImagePixelMapValue: Array<Byte> = []
+    @Publish
+    var panDirection19: PanDirection = PanDirection.None
+    @Publish
+    var panDirection: PanDirectionInterop = PanDirectionInterop.None
+    @Publish
+    var swipeDirection19: SwipeDirection = SwipeDirection.Horizontal
+    @Publish
+    var swipeDirection: SwipeDirectionInterop = SwipeDirectionInterop.Horizontal
+    @Publish
+    var cacheSwipeDirection19: SwipeDirection = SwipeDirection.Horizontal
+    @Publish
+    var cacheSwipeDirection: SwipeDirectionInterop = SwipeDirectionInterop.Horizontal
     @Publish
     var childSpan: Bool = false
     @Publish
     var parentIsSwiper: Bool = false
     @Publish
-    var matrix: Matrix4Transit = Matrix4.identity()
+    var matrix19: Matrix4Transit = Matrix4.identity()
+    @Publish
+    var matrix: Matrix4TransitInterop = identity()
     //是否拖拽到边界
     var isBoundary_X: Bool = false
     var isBoundary_Y: Bool = false
@@ -124,20 +143,24 @@ public class PhotoViewModel {
     //是否启动滑动
     var enableSwipe: Bool = true
     // 拖拽手势参数
-    var panOption: PanGestureOptions = PanGestureOptions(fingers: 1, direction: PanDirection.None)
+    var panOption19: PanGestureOptions = PanGestureOptions(fingers: 1, direction: PanDirection.None)
+    var panOption: PanGestureOptionsInterop = PanGestureOptionsInterop(fingers: 1, direction: PanDirectionInterop.None)
+    @Publish
+    var imageSourceSizeWidth: Float64 = 0.0
+    @Publish
+    var imageSourceSizeHeight: Float64 = 0.0
+    @Publish
+    var draggable: Bool = false
 
-    public func initMatrix(): Unit {
-        matrix
-            .rotate(
-                RotateOption(
-                    x: 0.0,
-                    y: 0.0,
-                    z: 1.0,
-                    angle: Float32(rotateAngle)
-                )
-            )
-            .translate(TranslateOption(x: Float32(offsetX), y: Float32(offsetY)))
-            .scale(ScaleOption(x: Float32(scale), y: Float32(scale)))
+    public func setSourceSize(width: Float64, height: Float64): PhotoViewModel {
+        this.imageSourceSizeWidth = width
+        this.imageSourceSizeHeight = height
+        return this
+    }
+
+    public func setDraggable(draggable: Bool): PhotoViewModel {
+        this.draggable = draggable
+        return this
     }
 
     public func setVertical(isVertical: Bool): PhotoViewModel {
@@ -160,9 +183,15 @@ public class PhotoViewModel {
         return this
     }
 
-    public func setSwipeDirection(swipeDirection: SwipeDirection): PhotoViewModel {
-        // this.swipeDirection = swipeDirection TODO..
-        // cacheSwipeDirection = swipeDirection TODO..
+    public func setSwipeDirection19(swipeDirection: SwipeDirection): PhotoViewModel {
+        this.swipeDirection19 = swipeDirection
+        cacheSwipeDirection19 = swipeDirection
+        return this
+    }
+
+    public func setSwipeDirection(swipeDirection: SwipeDirectionInterop): PhotoViewModel {
+        this.swipeDirection = swipeDirection
+        cacheSwipeDirection = swipeDirection
         return this
     }
 
@@ -188,6 +217,11 @@ public class PhotoViewModel {
 
     public func setPreviewImagePixelMap(src: PixelMap): PhotoViewModel {
         previewImagePixelMap = src
+        return this
+    }
+
+    public func setPreviewImagePixelMapValue(src: Array<Byte>): PhotoViewModel {
+        previewImagePixelMapValue = src
         return this
     }
 
@@ -259,31 +293,21 @@ public class PhotoViewModel {
 
     public func setRotationTo(rotationDegree: Int64): PhotoViewModel {
         rotateAngle = Float64(rotationDegree % 360)
-        matrix = Matrix4
-            .identity()
-            .rotate(
-                RotateOption(
-                    x: 0.0,
-                    y: 0.0,
-                    z: 1.0,
-                    angle: Float32(rotateAngle)
-                )
-            )
+        if (DeviceInfo.sdkApiVersion >= 19) {
+            matrix19 = Matrix4.identity().rotate(RotateOption(x: 0.0, y: 0.0, z: 1.0, angle: Float32(rotateAngle)))
+        } else {
+            matrix = identity().rotate(RotateOptionInterop(x: 0.0, y: 0.0, z: 1.0, angle: rotateAngle))
+        }
         return this
     }
 
     public func setRotationBy(rotationDegree: Int64): PhotoViewModel {
         rotateAngle = Float64((Int64(rotateAngle) + rotationDegree) % 360)
-        matrix = Matrix4
-            .identity()
-            .rotate(
-                RotateOption(
-                    x: 0.0,
-                    y: 0.0,
-                    z: 1.0,
-                    angle: Float32(rotateAngle)
-                )
-            )
+        if (DeviceInfo.sdkApiVersion >= 19) {
+            matrix19 = Matrix4.identity().rotate(RotateOption(x: 0.0, y: 0.0, z: 1.0, angle: Float32(rotateAngle)))
+        } else {
+            matrix = identity().rotate(RotateOptionInterop(x: 0.0, y: 0.0, z: 1.0, angle: rotateAngle))
+        }
         return this
     }
 
@@ -297,7 +321,7 @@ public class PhotoViewModel {
     public func setZoomable(zoomable: Bool): PhotoViewModel {
         if (!zoomable) {
             scale = scaleMin
-            setImageFit(ImageFit.None)
+            setImageFit(ImageFit.Contain)
             isZoom = false
             return this
         }
@@ -365,59 +389,65 @@ public class PhotoViewModel {
         return this
     }
 
-    public func updateMatrix(): Unit {
+    public func updateMatrix(isPanEnd: Bool): Unit {
         if (let Some(v) <- rect) {
-            let originLeft: Float64 = contentOffSetX
-            let originTop: Float64 = contentOffSetY
-            let originWidth: Float64 = contentWidth
-            let originHeight: Float64 = contentHeight
-            let scaledWidth: Float64 = originWidth * scale
-            let scaledHeight: Float64 = originHeight * scale
-            let centerXOffset = (scaledWidth - originWidth) / 2.0
-            let centerYOffset = (scaledHeight - originHeight) / 2.0
-            v.left = originLeft + offsetX - centerXOffset
-            v.top = originTop + offsetY - centerYOffset
-            v.right = v.left + scaledWidth + centerXOffset
-            v.bottom = v.top + scaledHeight + centerYOffset
+            let scaledWidth: Float64 = this.contentWidth * this.scale
+            let scaledHeight: Float64 = this.contentHeight * this.scale
+            let centerXOffset = (screenWidth - scaledWidth) / 2.0
+            let centerYOffset = (screenHeight - scaledHeight) / 2.0
+            v.left = this.offsetX + centerXOffset
+            v.top = this.offsetY + centerYOffset
+            v.right = v.left + scaledWidth
+            v.bottom = v.top + scaledHeight
         }
 
-        if (enableSwipe && !isPinch) {
+        if (enableSwipe && !isPinch && !isPanEnd) {
             //图片放大时禁用滑动手势，启动拖动手势
             //图片复原时启动滑动手势，禁用拖动手势
             if (scale == scaleMin) {
                 if (!vertical) {
-                    gestureConversion(PanDirection.None, SwipeDirection.Horizontal, Option<Bool>.None)
+                    if (DeviceInfo.sdkApiVersion >= 19) {
+                        gestureConversion19(PanDirection.None, SwipeDirection.Horizontal, Option<Bool>.None)
+                    } else {
+                        gestureConversion(PanDirectionInterop.None, SwipeDirectionInterop.Horizontal, Option<Bool>.None)
+                    }
                 } else {
-                    gestureConversion(PanDirection.None, SwipeDirection.Vertical, Option<Bool>.None)
+                    if (DeviceInfo.sdkApiVersion >= 19) {
+                        gestureConversion19(PanDirection.None, SwipeDirection.Vertical, Option<Bool>.None)
+                    } else {
+                        gestureConversion(PanDirectionInterop.None, SwipeDirectionInterop.Vertical, Option<Bool>.None)
+                    }
                 }
             } else {
-                gestureConversion(PanDirection.All, SwipeDirection.None, Option<Bool>.None)
+                if (DeviceInfo.sdkApiVersion >= 19) {
+                    gestureConversion19(PanDirection.All, SwipeDirection.None, Option<Bool>.None)
+                } else {
+                    gestureConversion(PanDirectionInterop.All, SwipeDirectionInterop.None, Option<Bool>.None)
+                }
             }
         }
+        if (DeviceInfo.sdkApiVersion >= 19) {
+            matrix19 = Matrix4.identity()
+                        .rotate(RotateOption(x: 0.0, y: 0.0, z: 1.0, angle: Float32(rotateAngle)))
+                        .scale(ScaleOption(x: Float32(scale), y: Float32(scale)))
+                        .translate(TranslateOption(x: Float32(vp2px(offsetX).getOrThrow().value), y: Float32(vp2px(offsetY).getOrThrow().value), z: 1.0))
+        } else {
+            matrix = identity()
+                        .rotate(RotateOptionInterop(x: 0.0, y: 0.0, z: 1.0, angle: rotateAngle))
+                        .scale(ScaleOptionInterop(x: scale, y: scale))
+                        .translate(TranslateOptionInterop(x: vp2px(offsetX).getOrThrow().value, y: vp2px(offsetY).getOrThrow().value, z: 1.0))
+        }
 
-        matrix = Matrix4
-            .identity()
-            .rotate(
-                RotateOption(
-                    x: 0.0,
-                    y: 0.0,
-                    z: 1.0,
-                    angle: Float32(rotateAngle)
-                )
-            )
-            .translate(TranslateOption(x: Float32(offsetX), y: Float32(offsetY), z: 1.0))
-            .scale(ScaleOption(x: Float32(scale), y: Float32(scale), centerX: Float32(centerX),
-                centerY: Float32(centerY)))
         if (let Some(v) <- onSwipeListener) {
             v.onSwipeListener(childSpan)
         }
     }
 
     //设置滑动手势与拖拽手势的方向
-    public func gestureConversion(panDirection: PanDirection, swipeDirection: ?SwipeDirection, vertical: ?Bool): PhotoViewModel {
-        panOption.setDirection(panDirection)
+    public func gestureConversion19(panDirection: PanDirection, swipeDirection: ?SwipeDirection, vertical: ?Bool): PhotoViewModel {
+        panOption19.setDirection(panDirection)
         if (let Some(v) <- swipeDirection) {
-            // this.swipeDirection = v TODO..
+            this.swipeDirection19 = v
             if (let Some(j) <- vertical) {
                 this.vertical = j
             }
@@ -426,7 +456,25 @@ public class PhotoViewModel {
             }
         } else {
             enableSwipe = false
-            // swipeDirection = SwipeDirection.None TODO..
+            this.swipeDirection19 = SwipeDirection.None
+        }
+        return this
+    }
+
+    //设置滑动手势与拖拽手势的方向
+    public func gestureConversion(panDirection: PanDirectionInterop, swipeDirection: ?SwipeDirectionInterop, vertical: ?Bool): PhotoViewModel {
+        panOption.setDirection(panDirection)
+        if (let Some(v) <- swipeDirection) {
+            this.swipeDirection = v
+            if (let Some(j) <- vertical) {
+                this.vertical = j
+            }
+            if (!enableSwipe) {
+                enableSwipe = true
+            }
+        } else {
+            enableSwipe = false
+            this.swipeDirection = SwipeDirectionInterop.None
         }
         return this
     }
@@ -439,16 +487,30 @@ public class PhotoViewModel {
         offsetX = 0.0
         offsetY = 0.0
         rotateAngle = 0.0
-        // panDirection = PanDirection.None TODO..
-        // swipeDirection = cacheSwipeDirection TODO..
-        updateMatrix()
+        if (DeviceInfo.sdkApiVersion >= 19) {
+            panDirection19 = PanDirection.None
+            swipeDirection19 = cacheSwipeDirection19
+        } else {
+            panDirection = PanDirectionInterop.None
+            swipeDirection = cacheSwipeDirection
+        }
+        updateMatrix(false)
     }
 
-    public func getSuppMatrix(): Matrix4Transit {
+    public func getSuppMatrix19(): Matrix4Transit {
+        return matrix19
+    }
+
+    public func getSuppMatrix(): Matrix4TransitInterop {
         return matrix
     }
 
-    public func setSuppMatrix(matrix: Matrix4Transit): PhotoViewModel {
+    public func setSuppMatrix19(matrix: Matrix4Transit): PhotoViewModel {
+        this.matrix19 = matrix
+        return this
+    }
+
+    public func setSuppMatrix(matrix: Matrix4TransitInterop): PhotoViewModel {
         this.matrix = matrix
         return this
     }
@@ -465,32 +527,30 @@ public class PhotoViewModel {
         return rect
     }
 
-    public func setOffset(offsetX: Float64, offsetY: Float64): Unit {
-        let maxOffsetX = (contentWidth * scale - componentWidth) / 2.0 / scale + 10.0
-        let maxOffsetY = (contentHeight * scale - componentHeight) / 2.0 / scale + 10.0
-        if (contentWidth * scale > componentWidth) {
-            this.offsetX = offsetX
-            if (offsetX > maxOffsetX) {
-                //左边
-                this.offsetX = maxOffsetX
-                isBoundary_X = true
-            } else if (offsetX < -maxOffsetX) {
-                //右边
-                this.offsetX = -maxOffsetX
-                isBoundary_X = true
-            }
+    public func setOffset(oX: Float64, oY: Float64): Unit {
+        this.offsetX = oX
+        let targetDisplayWidth = this.contentWidth * this.scale
+        let maxOffsetX = (targetDisplayWidth - this.screenWidth) / 2.0
+        if (this.screenWidth > targetDisplayWidth) {
+            this.offsetX = 0.0
+        } else if (this.offsetX > maxOffsetX) {
+            this.offsetX = maxOffsetX
+            this.isBoundary_X = true
+        } else if (this.offsetX < -maxOffsetX) {
+            this.isBoundary_X = true
+            this.offsetX = -maxOffsetX
         }
-
-        if (contentHeight * scale > componentHeight) {
-            this.offsetY = offsetY
-            if (offsetY > maxOffsetY) {
-                this.offsetY = maxOffsetY
-                isBoundary_Y = true
-            } else if (offsetY < -maxOffsetY) {
-                this.offsetY = -maxOffsetY
-                isBoundary_Y = true
-            }
+        this.offsetY = oY
+        let targetDisplayHeight = this.contentHeight * this.scale
+        let maxOffsetY = (targetDisplayHeight - this.screenHeight) / 2.0
+        if (this.screenHeight > targetDisplayHeight) {
+            this.offsetY = 0.0
+        } else if (this.offsetY > maxOffsetY) {
+            this.isBoundary_Y = true
+            this.offsetY = maxOffsetY
+        } else if (this.offsetY < -maxOffsetY) {
+            this.isBoundary_Y = true
+            this.offsetY = -maxOffsetY
         }
-        updateMatrix()
     }
 }
