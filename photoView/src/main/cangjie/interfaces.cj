@@ -4,9 +4,6 @@
 
 package photoView
 
-import ohos.base.*
-import ohos.component.*
-
 public interface OnSwipeListener {
     func onSwipeListener(ableSwipe: Bool): Bool
 }
@@ -25,13 +22,18 @@ public interface OnPhotoTapListener {
 }
 
 public interface OnDoubleTapListener {
-    func onSingleTapConfirmed(event: GestureEvent): Unit
+    func onSingleTapConfirmed19(event: GestureEvent): Unit
 
-    func onDoubleTap(event: GestureEvent): Unit
+    func onDoubleTap19(event: GestureEvent): Unit
+
+    func onSingleTapConfirmed(event: GestureEventInterop): Unit
+
+    func onDoubleTap(event: GestureEventInterop): Unit
 }
 
 public interface OnLongPressListener {
-    func onLongPress(event: GestureEvent): Unit
+    func onLongPress19(event: GestureEvent): Unit
+    func onLongPress(event: GestureEventInterop): Unit
 }
 
 public interface OnMatrixChangedListener {
@@ -84,5 +86,6 @@ public interface OnViewTapListener {
 }
 
 public interface OnClickListener {
-    func onClick(event: GestureEvent): Unit
+    func onClick19(event: GestureEvent): Unit
+    func onClick(event: GestureEventInterop): Unit
 }

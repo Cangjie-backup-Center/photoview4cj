@@ -5,7 +5,8 @@
       {
         "name": "default",
         "signingConfig": "default",
-        "compatibleSdkVersion": "5.0.1(13)",
+        "targetSdkVersion": "5.1.1(19)",
+        "compatibleSdkVersion": "5.0.3(15)",
         "runtimeOS": "HarmonyOS",
         "buildOption": {
           "strictMode": {
@@ -39,7 +40,7 @@
     },
     {
       "name": "photoView",
-      "srcPath": "./photoView"
+      "srcPath": "./photoView",
     }
   ]
 }

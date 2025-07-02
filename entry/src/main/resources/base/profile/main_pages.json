@@ -1,2 +1,13 @@
 {
+  "src": [
+    "pages/Index",
+    "pages/setImageResource",
+    "pages/setImageResource2",
+    "pages/setImageUri",
+    "pages/setImageUri2",
+    "pages/photoGalleryWithPreview",
+    "pages/setElement",
+    "pages/setSourceSize",
+    "pages/setDraggable"
+  ]
 }
