@@ -39,7 +39,6 @@ public class Immersive {
     }
 
     public func getData(): PhotoViewModel {
-        data.initMatrix()
         return data.setImageURI("https://youjia-image.cdn.bcebos.com/yiche/b60f905d94743358bc041671edbb67a1.jpg")
     }
 }

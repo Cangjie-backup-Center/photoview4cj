@@ -99,7 +99,6 @@ public class SimpleSample {
     }
 
     public func getData(): PhotoViewModel {
-        data.initMatrix()
         data
             .setImageResource(@r(app.media.wallpaper))
             .setScale(1.0, false)

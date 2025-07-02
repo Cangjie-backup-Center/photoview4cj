@@ -1,10 +1,12 @@
 {
-  "name": "photoView",
-  "version": "1.0.0",
-  "description": "Please describe the basic information.",
+  "name": "@cangjie-tpc/photoview",
+  "version": "1.0.2",
+  "description": "photoview 是一个图片库",
   "main": "",
-  "author": "",
-  "license": "",
-  "dependencies": {}
+  "author": "cangjie-tpc",
+  "types": "./Index.d.ets",
+  "license": "Apache-2.0",
+  "repository": "https://gitcode.com/Cangjie-TPC/photoview4cj.git",
+  "dependencies": {
+  }
 }
-

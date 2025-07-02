@@ -18,11 +18,6 @@ public class PhotoViewModel {
      * 无参构造器
      */
     public init()
-    
-    /*
-     * 初始化 PhotoViewModel 类对象中的 matrix 属性，前置操作。因 @Publish 修饰的属性 matrix 是可被观测的属性，当其值改变时会触发 UI 更新，因此在使用 PhotoViewModel 类对象时，为了确保所有属性都被初始化好，此方法需前置调用一次。
-     */
-    public func initMatrix(): Unit
 
     /*
      * 设置图像匹配参数

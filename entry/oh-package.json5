@@ -6,7 +6,7 @@
   "author": "",
   "license": "",
   "dependencies": {
-    "photoView": "file:../photoView"
+    "@cangjie-tpc/photoview": "file:../photoView"
   }
 }
 

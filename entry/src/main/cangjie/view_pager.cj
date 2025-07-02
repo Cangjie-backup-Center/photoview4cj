@@ -42,7 +42,6 @@ public class ViewPager {
     }
 
     func getData(): PhotoViewModel {
-        data.initMatrix()
         data
             .setImageResource(@r(app.media.wallpaper))
             .setSwipeDirection(SwipeDirection.Horizontal)
