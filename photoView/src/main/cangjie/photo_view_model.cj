@@ -4,16 +4,18 @@
 
 package photoView
 
-import ohos.image.PixelMap
-import ohos.resource_manager.*
-import ohos.matrix4.*
-import ohos.base.*
-import ohos.component.*
 import ohos.state_macro_manage.*
-import ohos.state_manage.*
 
 @Observed
 public class PhotoViewModel {
+    @Publish
+    var screenHeight: Float64 = 0.0
+    @Publish
+    var screenWidth: Float64 = 0.0
+    @Publish
+    var pntX: Float64 = 0.0
+    @Publish
+    var pntY: Float64 = 0.0
     @Publish
     var strSrc: String = ""
     @Publish
@@ -34,6 +36,8 @@ public class PhotoViewModel {
     var rotateAngle: Float64 = 0.0
     @Publish
     public var scale: Float64 = 1.0
+    @Publish
+    public var preScale: Float64 = 1.0
     @Publish
     var currentScale: Float64 = 1.0
     @Publish
@@ -105,9 +109,12 @@ public class PhotoViewModel {
     var previewImageResource: ?AppResource = Option<AppResource>.None
     @Publish
     var previewImagePixelMap: ?PixelMap = Option<PixelMap>.None
-    //    @Publish var panDirection: PanDirection = PanDirection.None TODO..
-    //    @Publish var swipeDirection: SwipeDirection = SwipeDirection.Horizontal TODO..
-    //    @Publish var cacheSwipeDirection: SwipeDirection = SwipeDirection.Horizontal TODO..
+    @Publish
+    var panDirection: PanDirection = PanDirection.None
+    @Publish
+    var swipeDirection: SwipeDirection = SwipeDirection.Horizontal
+    @Publish
+    var cacheSwipeDirection: SwipeDirection = SwipeDirection.Horizontal
     @Publish
     var childSpan: Bool = false
     @Publish
@@ -125,20 +132,6 @@ public class PhotoViewModel {
     var enableSwipe: Bool = true
     // 拖拽手势参数
     var panOption: PanGestureOptions = PanGestureOptions(fingers: 1, direction: PanDirection.None)
-
-    public func initMatrix(): Unit {
-        matrix
-            .rotate(
-                RotateOption(
-                    x: 0.0,
-                    y: 0.0,
-                    z: 1.0,
-                    angle: Float32(rotateAngle)
-                )
-            )
-            .translate(TranslateOption(x: Float32(offsetX), y: Float32(offsetY)))
-            .scale(ScaleOption(x: Float32(scale), y: Float32(scale)))
-    }
 
     public func setVertical(isVertical: Bool): PhotoViewModel {
         vertical = isVertical
@@ -161,8 +154,8 @@ public class PhotoViewModel {
     }
 
     public func setSwipeDirection(swipeDirection: SwipeDirection): PhotoViewModel {
-        // this.swipeDirection = swipeDirection TODO..
-        // cacheSwipeDirection = swipeDirection TODO..
+        this.swipeDirection = swipeDirection
+        cacheSwipeDirection = swipeDirection
         return this
     }
 
@@ -365,23 +358,19 @@ public class PhotoViewModel {
         return this
     }
 
-    public func updateMatrix(): Unit {
+    public func updateMatrix(isPanEnd: Bool): Unit {
         if (let Some(v) <- rect) {
-            let originLeft: Float64 = contentOffSetX
-            let originTop: Float64 = contentOffSetY
-            let originWidth: Float64 = contentWidth
-            let originHeight: Float64 = contentHeight
-            let scaledWidth: Float64 = originWidth * scale
-            let scaledHeight: Float64 = originHeight * scale
-            let centerXOffset = (scaledWidth - originWidth) / 2.0
-            let centerYOffset = (scaledHeight - originHeight) / 2.0
-            v.left = originLeft + offsetX - centerXOffset
-            v.top = originTop + offsetY - centerYOffset
-            v.right = v.left + scaledWidth + centerXOffset
-            v.bottom = v.top + scaledHeight + centerYOffset
+            let scaledWidth: Float64 = this.contentWidth * this.scale
+            let scaledHeight: Float64 = this.contentHeight * this.scale
+            let centerXOffset = (screenWidth - scaledWidth) / 2.0
+            let centerYOffset = (screenHeight - scaledHeight) / 2.0
+            v.left = this.offsetX + centerXOffset
+            v.top = this.offsetY + centerYOffset
+            v.right = v.left + scaledWidth
+            v.bottom = v.top + scaledHeight
         }
 
-        if (enableSwipe && !isPinch) {
+        if (enableSwipe && !isPinch && !isPanEnd) {
             //图片放大时禁用滑动手势，启动拖动手势
             //图片复原时启动滑动手势，禁用拖动手势
             if (scale == scaleMin) {
@@ -405,9 +394,8 @@ public class PhotoViewModel {
                     angle: Float32(rotateAngle)
                 )
             )
-            .translate(TranslateOption(x: Float32(offsetX), y: Float32(offsetY), z: 1.0))
-            .scale(ScaleOption(x: Float32(scale), y: Float32(scale), centerX: Float32(centerX),
-                centerY: Float32(centerY)))
+            .scale(ScaleOption(x: Float32(scale), y: Float32(scale)))
+            .translate(TranslateOption(x: Float32(vp2px(offsetX).getOrThrow().value), y: Float32(vp2px(offsetY).getOrThrow().value), z: 1.0))
         if (let Some(v) <- onSwipeListener) {
             v.onSwipeListener(childSpan)
         }
@@ -417,7 +405,7 @@ public class PhotoViewModel {
     public func gestureConversion(panDirection: PanDirection, swipeDirection: ?SwipeDirection, vertical: ?Bool): PhotoViewModel {
         panOption.setDirection(panDirection)
         if (let Some(v) <- swipeDirection) {
-            // this.swipeDirection = v TODO..
+            this.swipeDirection = v
             if (let Some(j) <- vertical) {
                 this.vertical = j
             }
@@ -426,7 +414,7 @@ public class PhotoViewModel {
             }
         } else {
             enableSwipe = false
-            // swipeDirection = SwipeDirection.None TODO..
+            this.swipeDirection = SwipeDirection.None
         }
         return this
     }
@@ -439,9 +427,9 @@ public class PhotoViewModel {
         offsetX = 0.0
         offsetY = 0.0
         rotateAngle = 0.0
-        // panDirection = PanDirection.None TODO..
-        // swipeDirection = cacheSwipeDirection TODO..
-        updateMatrix()
+        panDirection = PanDirection.None
+        swipeDirection = cacheSwipeDirection
+        updateMatrix(false)
     }
 
     public func getSuppMatrix(): Matrix4Transit {
@@ -465,32 +453,30 @@ public class PhotoViewModel {
         return rect
     }
 
-    public func setOffset(offsetX: Float64, offsetY: Float64): Unit {
-        let maxOffsetX = (contentWidth * scale - componentWidth) / 2.0 / scale + 10.0
-        let maxOffsetY = (contentHeight * scale - componentHeight) / 2.0 / scale + 10.0
-        if (contentWidth * scale > componentWidth) {
-            this.offsetX = offsetX
-            if (offsetX > maxOffsetX) {
-                //左边
-                this.offsetX = maxOffsetX
-                isBoundary_X = true
-            } else if (offsetX < -maxOffsetX) {
-                //右边
-                this.offsetX = -maxOffsetX
-                isBoundary_X = true
-            }
+    public func setOffset(oX: Float64, oY: Float64): Unit {
+        this.offsetX = oX
+        let targetDisplayWidth = this.contentWidth * this.scale
+        let maxOffsetX = (targetDisplayWidth - this.screenWidth) / 2.0
+        if (this.screenWidth > targetDisplayWidth) {
+            this.offsetX = 0.0
+        } else if (this.offsetX > maxOffsetX) {
+            this.offsetX = maxOffsetX
+            this.isBoundary_X = true
+        } else if (this.offsetX < -maxOffsetX) {
+            this.isBoundary_X = true
+            this.offsetX = -maxOffsetX
         }
-
-        if (contentHeight * scale > componentHeight) {
-            this.offsetY = offsetY
-            if (offsetY > maxOffsetY) {
-                this.offsetY = maxOffsetY
-                isBoundary_Y = true
-            } else if (offsetY < -maxOffsetY) {
-                this.offsetY = -maxOffsetY
-                isBoundary_Y = true
-            }
+        this.offsetY = oY
+        let targetDisplayHeight = this.contentHeight * this.scale
+        let maxOffsetY = (targetDisplayHeight - this.screenHeight) / 2.0
+        if (this.screenHeight > targetDisplayHeight) {
+            this.offsetY = 0.0
+        } else if (this.offsetY > maxOffsetY) {
+            this.isBoundary_Y = true
+            this.offsetY = maxOffsetY
+        } else if (this.offsetY < -maxOffsetY) {
+            this.isBoundary_Y = true
+            this.offsetY = -maxOffsetY
         }
-        updateMatrix()
     }
 }

@@ -39,7 +39,6 @@ public class CoilSample {
     }
 
     public func getData(): PhotoViewModel {
-        data.initMatrix()
         return data.setImageURI(
             "https://contentcenter-drcn.dbankcdn.cn/pub_1/DevEcoSpace_1_900_9/56/v3/8MdhfSsCSMKj4sA6okUWrg/5uBx56tLTUO3RYQl-E5JiQ.jpg"
         )

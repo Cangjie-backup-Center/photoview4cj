@@ -22,7 +22,6 @@ public class TransitionSampleTo {
     }
 
     public func getData(): PhotoViewModel {
-        data.initMatrix()
         return data.setImageResource(@r(app.media.wallpaper))
     }
 }
